@@ -1,0 +1,1742 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TUCSA · Cotizador de Viajes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0B1F3A;
+  --blue: #2F80ED;
+  --soft-blue: #DCEBFF;
+  --text-dark: #111827;
+  --text-gray: #4B5563;
+  --border: #E5E7EB;
+  --bg-light: #F8FAFC;
+  --white: #FFFFFF;
+  --green: #10B981;
+  --red: #EF4444;
+  --amber: #F59E0B;
+  --shadow-sm: 0 1px 3px rgba(11,31,58,0.08);
+  --shadow-md: 0 4px 12px rgba(11,31,58,0.10);
+  --shadow-lg: 0 12px 32px rgba(11,31,58,0.14);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg-light);
+  color: var(--text-dark);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ============ HEADER ============ */
+.header {
+  background: var(--navy);
+  color: white;
+  padding: 18px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: var(--shadow-md);
+}
+.header-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.header-logo {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+.header-tag {
+  font-size: 11px;
+  color: var(--soft-blue);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  border-left: 1px solid rgba(255,255,255,0.25);
+  padding-left: 14px;
+}
+.header-phone {
+  font-size: 13px;
+  color: var(--soft-blue);
+}
+.header-phone strong { color: white; font-weight: 600; }
+
+/* ============ LAYOUT ============ */
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 32px 24px 80px;
+}
+.app-grid {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 28px;
+  align-items: start;
+}
+@media (max-width: 960px) {
+  .app-grid { grid-template-columns: 1fr; }
+}
+
+/* ============ STEPPER ============ */
+.stepper {
+  background: white;
+  border-radius: 14px;
+  padding: 16px 20px;
+  margin-bottom: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+  overflow-x: auto;
+}
+.step {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.step-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--border);
+  color: var(--text-gray);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  transition: all 0.3s;
+}
+.step.active .step-num { background: var(--blue); color: white; }
+.step.completed .step-num { background: var(--green); color: white; }
+.step-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-gray);
+  white-space: nowrap;
+}
+.step.active .step-label { color: var(--navy); }
+.step-line {
+  flex: 1;
+  height: 2px;
+  background: var(--border);
+  margin: 0 8px;
+  min-width: 20px;
+}
+.step.completed + .step-line { background: var(--green); }
+
+/* ============ CARDS ============ */
+.card {
+  background: white;
+  border-radius: 14px;
+  padding: 28px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border);
+  margin-bottom: 20px;
+}
+.card-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 6px;
+}
+.card-subtitle {
+  font-size: 13px;
+  color: var(--text-gray);
+  margin-bottom: 22px;
+}
+
+/* ============ FORM ============ */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.form-grid-full { grid-column: 1 / -1; }
+@media (max-width: 600px) {
+  .form-grid { grid-template-columns: 1fr; }
+}
+
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-dark);
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+.form-label .req { color: var(--red); }
+.form-label .opt { color: var(--text-gray); font-weight: 400; text-transform: none; letter-spacing: 0; }
+
+.form-input, .form-select {
+  padding: 12px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  font-size: 14px;
+  font-family: inherit;
+  background: white;
+  color: var(--text-dark);
+  transition: all 0.2s;
+}
+.form-input:focus, .form-select:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(47,128,237,0.12);
+}
+.form-input.error { border-color: var(--red); }
+.error-msg { font-size: 11px; color: var(--red); margin-top: 2px; display: none; }
+.error-msg.show { display: block; }
+
+/* ============ TABS MODALIDAD ============ */
+.modality-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 24px;
+}
+@media (max-width: 600px) {
+  .modality-tabs { grid-template-columns: 1fr; }
+}
+.modality-tab {
+  background: white;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 14px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.modality-tab:hover { border-color: var(--blue); transform: translateY(-1px); }
+.modality-tab.active {
+  border-color: var(--blue);
+  background: var(--soft-blue);
+}
+.modality-tab-icon { font-size: 22px; }
+.modality-tab-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--navy);
+}
+.modality-tab-sub {
+  font-size: 11px;
+  color: var(--text-gray);
+}
+
+/* ============ ROUTE PICKER ============ */
+.route-mode-toggle {
+  display: flex;
+  background: var(--bg-light);
+  border-radius: 10px;
+  padding: 4px;
+  margin-bottom: 16px;
+  border: 1px solid var(--border);
+}
+.route-mode-btn {
+  flex: 1;
+  padding: 8px 12px;
+  border: none;
+  background: transparent;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-gray);
+  cursor: pointer;
+  border-radius: 8px;
+  font-family: inherit;
+  transition: all 0.2s;
+}
+.route-mode-btn.active {
+  background: white;
+  color: var(--navy);
+  box-shadow: var(--shadow-sm);
+}
+
+/* ============ MAP VIEW ============ */
+.map-preview {
+  background: linear-gradient(135deg, #0B1F3A 0%, #1a3a6b 100%);
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 16px;
+  position: relative;
+  overflow: hidden;
+  min-height: 180px;
+}
+.map-preview::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+  pointer-events: none;
+}
+.map-svg {
+  width: 100%;
+  height: 160px;
+  display: block;
+  position: relative;
+  z-index: 1;
+}
+.map-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  position: relative;
+  z-index: 1;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.map-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.map-stat-label {
+  font-size: 10px;
+  color: rgba(255,255,255,0.6);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+.map-stat-value {
+  font-size: 16px;
+  color: white;
+  font-weight: 700;
+}
+
+/* ============ VEHICLE GRID ============ */
+.vehicle-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+}
+.vehicle-card {
+  background: white;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s;
+  position: relative;
+}
+.vehicle-card:hover { border-color: var(--blue); transform: translateY(-2px); }
+.vehicle-card.active {
+  border-color: var(--blue);
+  background: var(--soft-blue);
+}
+.vehicle-card.disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+.vehicle-icon {
+  width: 64px;
+  height: 36px;
+  margin: 4px auto 8px;
+  display: block;
+}
+.vehicle-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 2px;
+}
+.vehicle-cap {
+  font-size: 11px;
+  color: var(--text-gray);
+}
+.vehicle-badge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: var(--amber);
+  color: white;
+  font-size: 9px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ============ EXTRAS / VARIABLES ============ */
+.extras-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+@media (max-width: 600px) { .extras-grid { grid-template-columns: 1fr; } }
+.extra-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  background: var(--bg-light);
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+  user-select: none;
+}
+.extra-toggle:hover { border-color: var(--blue); }
+.extra-toggle.active {
+  background: var(--soft-blue);
+  border-color: var(--blue);
+}
+.extra-info { display: flex; flex-direction: column; gap: 1px; }
+.extra-name { font-size: 13px; font-weight: 600; color: var(--navy); }
+.extra-desc { font-size: 11px; color: var(--text-gray); }
+.switch {
+  width: 40px;
+  height: 22px;
+  background: var(--border);
+  border-radius: 11px;
+  position: relative;
+  flex-shrink: 0;
+  transition: background 0.2s;
+}
+.switch::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  background: white;
+  border-radius: 50%;
+  transition: all 0.2s;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+}
+.extra-toggle.active .switch { background: var(--blue); }
+.extra-toggle.active .switch::after { left: 20px; }
+
+/* ============ NUMBER INPUT ============ */
+.num-input {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  width: fit-content;
+}
+.num-btn {
+  width: 38px;
+  height: 38px;
+  border: none;
+  background: var(--bg-light);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--navy);
+  cursor: pointer;
+  font-family: inherit;
+}
+.num-btn:hover { background: var(--soft-blue); }
+.num-value {
+  width: 50px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-dark);
+  border: none;
+  background: white;
+  font-family: inherit;
+}
+.num-value:focus { outline: none; }
+
+/* ============ BUTTONS ============ */
+.btn {
+  padding: 13px 22px;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.btn-primary {
+  background: var(--blue);
+  color: white;
+}
+.btn-primary:hover { background: #1a6cd6; transform: translateY(-1px); box-shadow: var(--shadow-md); }
+.btn-secondary {
+  background: white;
+  color: var(--navy);
+  border: 1.5px solid var(--border);
+}
+.btn-secondary:hover { border-color: var(--navy); }
+.btn-success {
+  background: var(--green);
+  color: white;
+}
+.btn-success:hover { background: #0e9d6e; }
+.btn-block { width: 100%; }
+.btn-row {
+  display: flex;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+/* ============ SUMMARY SIDEBAR ============ */
+.summary {
+  background: white;
+  border-radius: 14px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border);
+  position: sticky;
+  top: 92px;
+  overflow: hidden;
+}
+.summary-header {
+  background: var(--navy);
+  color: white;
+  padding: 18px 22px;
+}
+.summary-header-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--soft-blue);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  margin-bottom: 4px;
+}
+.summary-total {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.summary-total-currency { font-size: 18px; font-weight: 600; opacity: 0.7; }
+.summary-total-mxn { font-size: 12px; opacity: 0.6; font-weight: 500; }
+.summary-empty { font-size: 14px; color: rgba(255,255,255,0.7); font-weight: 500; }
+
+.summary-body { padding: 18px 22px; }
+.summary-section {
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+}
+.summary-section:last-child { border: none; padding: 0; margin: 0; }
+.summary-section-title {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-gray);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+}
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  padding: 4px 0;
+  color: var(--text-dark);
+}
+.summary-row-label { color: var(--text-gray); }
+.summary-row-value { font-weight: 600; }
+.summary-row.discount .summary-row-value { color: var(--green); }
+.summary-row.surcharge .summary-row-value { color: var(--amber); }
+
+.summary-included {
+  background: var(--bg-light);
+  padding: 12px 14px;
+  border-radius: 8px;
+  margin-top: 10px;
+  font-size: 11px;
+  color: var(--text-gray);
+}
+.summary-included strong { color: var(--green); }
+.summary-included-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 0;
+}
+
+/* ============ MODAL ============ */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(11,31,58,0.6);
+  backdrop-filter: blur(4px);
+  z-index: 200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.modal-backdrop.show { display: flex; }
+.modal {
+  background: white;
+  border-radius: 16px;
+  max-width: 480px;
+  width: 100%;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  animation: modalIn 0.25s ease;
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: translateY(20px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.modal-header {
+  background: var(--navy);
+  color: white;
+  padding: 22px 26px;
+  text-align: center;
+}
+.modal-icon {
+  width: 56px;
+  height: 56px;
+  background: rgba(16,185,129,0.15);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 12px;
+  font-size: 28px;
+}
+.modal-title {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+.modal-sub {
+  font-size: 13px;
+  color: var(--soft-blue);
+}
+.modal-body { padding: 24px 26px; }
+.modal-footer {
+  padding: 16px 26px 22px;
+  display: flex;
+  gap: 10px;
+}
+
+/* ============ HERO INTRO ============ */
+.hero {
+  text-align: center;
+  margin-bottom: 28px;
+}
+.hero-title {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 8px;
+  letter-spacing: -0.5px;
+}
+.hero-sub {
+  font-size: 14px;
+  color: var(--text-gray);
+  max-width: 540px;
+  margin: 0 auto;
+}
+@media (max-width: 600px) { .hero-title { font-size: 22px; } }
+
+/* ============ FOOTER ============ */
+.footer {
+  text-align: center;
+  padding: 24px;
+  font-size: 11px;
+  color: var(--text-gray);
+}
+.footer strong { color: var(--navy); }
+.footer-link { color: var(--blue); text-decoration: none; font-weight: 600; }
+
+/* ============ ANIMATIONS ============ */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+.pulse { animation: pulse 2s ease-in-out infinite; }
+
+.fade-in { animation: fadeIn 0.3s ease; }
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============ HIDDEN ============ */
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="header-brand">
+    <div class="header-logo">TUCSA</div>
+    <div class="header-tag">Transporte Premium</div>
+  </div>
+  <div class="header-phone">
+    <strong>📞 (844) 123 4567</strong>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- HERO -->
+  <div class="hero">
+    <h1 class="hero-title">Cotiza tu viaje en menos de 1 minuto</h1>
+    <p class="hero-sub">Servicio de traslados ejecutivos y turísticos en Saltillo, Coahuila y a cualquier destino del país.</p>
+  </div>
+
+  <!-- STEPPER -->
+  <div class="stepper" id="stepper">
+    <div class="step active" data-step="1">
+      <div class="step-num">1</div>
+      <div class="step-label">Tus datos</div>
+    </div>
+    <div class="step-line"></div>
+    <div class="step" data-step="2">
+      <div class="step-num">2</div>
+      <div class="step-label">Tu viaje</div>
+    </div>
+    <div class="step-line"></div>
+    <div class="step" data-step="3">
+      <div class="step-num">3</div>
+      <div class="step-label">Vehículo y extras</div>
+    </div>
+    <div class="step-line"></div>
+    <div class="step" data-step="4">
+      <div class="step-num">4</div>
+      <div class="step-label">Cotización</div>
+    </div>
+  </div>
+
+  <div class="app-grid">
+
+    <!-- ============ MAIN COLUMN ============ -->
+    <main>
+
+      <!-- STEP 1: LEAD CAPTURE -->
+      <section class="card fade-in" id="step-1">
+        <h2 class="card-title">¿Con quién tenemos el gusto?</h2>
+        <p class="card-subtitle">Te enviaremos la cotización y un asesor te contactará si necesitas reservar.</p>
+
+        <div class="form-grid">
+          <div class="form-group form-grid-full">
+            <label class="form-label">Nombre completo <span class="req">*</span></label>
+            <input type="text" class="form-input" id="lead-name" placeholder="Ej. Juan Pérez">
+            <div class="error-msg" id="err-name">Por favor escribe tu nombre.</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Teléfono / WhatsApp <span class="req">*</span></label>
+            <input type="tel" class="form-input" id="lead-phone" placeholder="844 123 4567">
+            <div class="error-msg" id="err-phone">Teléfono válido (10 dígitos).</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Correo <span class="opt">(opcional)</span></label>
+            <input type="email" class="form-input" id="lead-email" placeholder="tu@correo.com">
+          </div>
+          <div class="form-group form-grid-full">
+            <label class="form-label">Tipo de viaje</label>
+            <select class="form-select" id="lead-type">
+              <option value="personal">Personal / Familiar</option>
+              <option value="ejecutivo">Ejecutivo / Empresarial</option>
+              <option value="turistico">Turístico</option>
+              <option value="evento">Evento / Boda / Conferencia</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary btn-block" onclick="nextStep(1)">
+            Continuar →
+          </button>
+        </div>
+      </section>
+
+      <!-- STEP 2: TRIP -->
+      <section class="card hidden" id="step-2">
+        <h2 class="card-title">¿A dónde vas?</h2>
+        <p class="card-subtitle">Selecciona la modalidad y la ruta de tu viaje.</p>
+
+        <!-- MODALITY -->
+        <div class="modality-tabs" id="modality-tabs">
+          <button class="modality-tab active" data-modality="metro">
+            <div class="modality-tab-icon">🏙️</div>
+            <div class="modality-tab-title">Área metropolitana</div>
+            <div class="modality-tab-sub">Saltillo · Ramos · Arteaga</div>
+          </button>
+          <button class="modality-tab" data-modality="estatal">
+            <div class="modality-tab-icon">🛣️</div>
+            <div class="modality-tab-title">Dentro del estado</div>
+            <div class="modality-tab-sub">Coahuila</div>
+          </button>
+          <button class="modality-tab" data-modality="foraneo">
+            <div class="modality-tab-icon">✈️</div>
+            <div class="modality-tab-title">Fuera del estado</div>
+            <div class="modality-tab-sub">Resto del país</div>
+          </button>
+        </div>
+
+        <!-- ROUTE MODE TOGGLE -->
+        <div class="route-mode-toggle">
+          <button class="route-mode-btn active" data-mode="preset" onclick="switchRouteMode('preset')">
+            🗺️ Rutas frecuentes
+          </button>
+          <button class="route-mode-btn" data-mode="custom" onclick="switchRouteMode('custom')">
+            ✏️ Otra ruta
+          </button>
+        </div>
+
+        <!-- PRESET ROUTES -->
+        <div id="route-preset">
+          <div class="form-grid">
+            <div class="form-group form-grid-full">
+              <label class="form-label">Selecciona tu ruta <span class="req">*</span></label>
+              <select class="form-select" id="route-select">
+                <option value="">— Elige una ruta —</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- CUSTOM ROUTE -->
+        <div id="route-custom" class="hidden">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label">Origen <span class="req">*</span></label>
+              <input type="text" class="form-input" id="custom-origin" placeholder="Ej. Saltillo, Centro">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Destino <span class="req">*</span></label>
+              <input type="text" class="form-input" id="custom-dest" placeholder="Ej. Parras de la Fuente">
+            </div>
+            <div class="form-group form-grid-full">
+              <label class="form-label">Distancia aproximada (km) <span class="req">*</span></label>
+              <input type="number" class="form-input" id="custom-km" placeholder="Ej. 160" min="1">
+            </div>
+          </div>
+        </div>
+
+        <!-- MAP PREVIEW -->
+        <div class="map-preview" id="map-preview">
+          <svg class="map-svg" viewBox="0 0 600 160" id="route-map">
+            <!-- dynamic content -->
+          </svg>
+          <div class="map-info">
+            <div class="map-stat">
+              <div class="map-stat-label">Distancia</div>
+              <div class="map-stat-value" id="map-km">— km</div>
+            </div>
+            <div class="map-stat">
+              <div class="map-stat-label">Tiempo estimado</div>
+              <div class="map-stat-value" id="map-time">—</div>
+            </div>
+            <div class="map-stat">
+              <div class="map-stat-label">Casetas</div>
+              <div class="map-stat-value" id="map-tolls">—</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DATE / TIME / TRIP TYPE -->
+        <div class="form-grid" style="margin-top: 24px;">
+          <div class="form-group">
+            <label class="form-label">Fecha del viaje <span class="req">*</span></label>
+            <input type="date" class="form-input" id="trip-date">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Hora de salida <span class="req">*</span></label>
+            <input type="time" class="form-input" id="trip-time" value="09:00">
+          </div>
+          <div class="form-group form-grid-full">
+            <label class="form-label">Tipo de viaje</label>
+            <div class="modality-tabs" style="margin: 0; grid-template-columns: 1fr 1fr;">
+              <button type="button" class="modality-tab active" data-roundtrip="false">
+                <div class="modality-tab-icon">→</div>
+                <div class="modality-tab-title">Sencillo</div>
+                <div class="modality-tab-sub">Solo ida</div>
+              </button>
+              <button type="button" class="modality-tab" data-roundtrip="true">
+                <div class="modality-tab-icon">⇄</div>
+                <div class="modality-tab-title">Redondo</div>
+                <div class="modality-tab-sub">Ida y regreso · -10%</div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-secondary" onclick="prevStep(2)">← Atrás</button>
+          <button class="btn btn-primary" style="flex:1;" onclick="nextStep(2)">Continuar →</button>
+        </div>
+      </section>
+
+      <!-- STEP 3: VEHICLE + EXTRAS -->
+      <section class="card hidden" id="step-3">
+        <h2 class="card-title">Elige tu vehículo</h2>
+        <p class="card-subtitle">Las opciones se ajustan según el número de pasajeros.</p>
+
+        <!-- PASSENGERS -->
+        <div class="form-group" style="margin-bottom: 20px;">
+          <label class="form-label">Número de pasajeros</label>
+          <div class="num-input">
+            <button class="num-btn" onclick="changePax(-1)">−</button>
+            <input type="number" class="num-value" id="pax" value="2" min="1" max="45" readonly>
+            <button class="num-btn" onclick="changePax(1)">+</button>
+          </div>
+        </div>
+
+        <!-- VEHICLES -->
+        <div class="vehicle-grid" id="vehicle-grid">
+          <!-- dynamic -->
+        </div>
+
+        <!-- EXTRAS -->
+        <h3 style="font-size: 16px; font-weight: 700; color: var(--navy); margin-top: 28px; margin-bottom: 14px;">
+          Servicios adicionales
+        </h3>
+        <div class="extras-grid">
+          <div class="extra-toggle" data-extra="luggage">
+            <div class="extra-info">
+              <div class="extra-name">🧳 Equipaje extra</div>
+              <div class="extra-desc">Más de 1 maleta por pasajero</div>
+            </div>
+            <div class="switch"></div>
+          </div>
+          <div class="extra-toggle" data-extra="stops">
+            <div class="extra-info">
+              <div class="extra-name">📍 Paradas intermedias</div>
+              <div class="extra-desc" id="stops-desc">+$200 por parada</div>
+            </div>
+            <div class="switch"></div>
+          </div>
+          <div class="extra-toggle" data-extra="wait">
+            <div class="extra-info">
+              <div class="extra-name">⏱️ Tiempo de espera</div>
+              <div class="extra-desc">30 min gratis incluidos</div>
+            </div>
+            <div class="switch"></div>
+          </div>
+          <div class="extra-toggle" data-extra="hightemp">
+            <div class="extra-info">
+              <div class="extra-name">🌟 Temporada alta</div>
+              <div class="extra-desc">Vacaciones / fin de año</div>
+            </div>
+            <div class="switch"></div>
+          </div>
+        </div>
+
+        <!-- CONDITIONAL EXTRAS -->
+        <div id="extras-detail" style="margin-top: 16px;"></div>
+
+        <div class="btn-row">
+          <button class="btn btn-secondary" onclick="prevStep(3)">← Atrás</button>
+          <button class="btn btn-primary" style="flex:1;" onclick="nextStep(3)">Ver cotización →</button>
+        </div>
+      </section>
+
+      <!-- STEP 4: QUOTE FINAL -->
+      <section class="card hidden" id="step-4">
+        <h2 class="card-title">Tu cotización está lista 🎉</h2>
+        <p class="card-subtitle">Resumen completo de tu viaje. Puedes reservar ahora o recibir la cotización por correo.</p>
+
+        <div id="final-quote-content"></div>
+
+        <div class="btn-row">
+          <button class="btn btn-secondary" onclick="prevStep(4)">← Modificar</button>
+          <button class="btn btn-success" style="flex:1;" onclick="reservar()">
+            ✓ Reservar este viaje
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ============ SUMMARY SIDEBAR ============ -->
+    <aside class="summary" id="summary">
+      <div class="summary-header">
+        <div class="summary-header-title">Total estimado</div>
+        <div class="summary-empty" id="summary-empty">Completa los datos del viaje</div>
+        <div class="summary-total hidden" id="summary-total">
+          <span class="summary-total-currency">$</span>
+          <span id="summary-amount">0</span>
+          <span class="summary-total-mxn">MXN</span>
+        </div>
+      </div>
+      <div class="summary-body" id="summary-body">
+        <div class="summary-section">
+          <div class="summary-section-title">Detalles del viaje</div>
+          <div class="summary-row">
+            <span class="summary-row-label">Modalidad</span>
+            <span class="summary-row-value" id="sum-modality">—</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-row-label">Ruta</span>
+            <span class="summary-row-value" id="sum-route">—</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-row-label">Distancia</span>
+            <span class="summary-row-value" id="sum-distance">—</span>
+          </div>
+          <div class="summary-row">
+            <span class="summary-row-label">Vehículo</span>
+            <span class="summary-row-value" id="sum-vehicle">—</span>
+          </div>
+        </div>
+        <div class="summary-section hidden" id="summary-breakdown-section">
+          <div class="summary-section-title">Desglose</div>
+          <div id="summary-breakdown"></div>
+        </div>
+        <div class="summary-included">
+          <div style="font-weight: 700; color: var(--green); margin-bottom: 6px; font-size: 12px;">✓ INCLUIDO</div>
+          <div class="summary-included-item">✓ Casetas de peaje</div>
+          <div class="summary-included-item">✓ Combustible</div>
+          <div class="summary-included-item">✓ Conductor profesional</div>
+          <div class="summary-included-item">✓ Seguro de viajero</div>
+          <div class="summary-included-item">✓ 30 min de espera gratis</div>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+</div>
+
+<!-- MODAL: RESERVATION CONFIRMED -->
+<div class="modal-backdrop" id="modal-reserva">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-icon">✓</div>
+      <div class="modal-title">¡Reservación enviada!</div>
+      <div class="modal-sub">Hemos recibido tu solicitud</div>
+    </div>
+    <div class="modal-body">
+      <p style="font-size: 14px; color: var(--text-dark); margin-bottom: 14px;">
+        Hola <strong id="modal-name">—</strong>, recibimos tu solicitud de reservación.
+      </p>
+      <p style="font-size: 13px; color: var(--text-gray); margin-bottom: 14px;">
+        Un asesor de TUCSA se pondrá en contacto contigo en los próximos <strong>15 minutos</strong> al teléfono <strong id="modal-phone">—</strong> para confirmar disponibilidad y método de pago.
+      </p>
+      <div style="background: var(--bg-light); padding: 12px 14px; border-radius: 8px; font-size: 12px; color: var(--text-gray);">
+        📧 Una copia de tu cotización fue enviada a <strong id="modal-email">tu correo</strong> y al equipo de ventas de TUCSA.
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-primary btn-block" onclick="closeModal()">Entendido</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div><strong>TUCSA</strong> · Transporte Ejecutivo y Turístico · Saltillo, Coahuila</div>
+  <div style="margin-top: 10px;">
+    <img src="assets/logo_light.png" alt="HubSincro" style="height:22px;vertical-align:middle;opacity:.85">
+  </div>
+  <div style="margin-top: 4px;">
+    Cotizador desarrollado por <a href="index.html" class="footer-link">HubSincro</a> · ricardo@aoudadai.com
+  </div>
+</footer>
+
+<script>
+// ============ DATA ============
+const STATE = {
+  step: 1,
+  modality: 'metro',
+  routeMode: 'preset',
+  selectedRoute: null,
+  customRoute: { origin: '', dest: '', km: 0 },
+  date: '',
+  time: '09:00',
+  roundtrip: false,
+  pax: 2,
+  vehicle: null,
+  extras: { luggage: false, stops: false, wait: false, hightemp: false },
+  stopsCount: 1,
+  waitHours: 1,
+  lead: { name: '', phone: '', email: '', type: 'personal' }
+};
+
+// Vehículos
+const VEHICLES = [
+  { id: 'sedan',     name: 'Sedán Ejecutivo', cap: 3,  basePerKm: 18, baseHour: 380,  flat: 350,  badge: null },
+  { id: 'suv',       name: 'SUV Premium',     cap: 5,  basePerKm: 24, baseHour: 480,  flat: 450,  badge: null },
+  { id: 'van',       name: 'Van Estándar',    cap: 12, basePerKm: 32, baseHour: 620,  flat: 600,  badge: null },
+  { id: 'sprinter',  name: 'Sprinter VIP',    cap: 19, basePerKm: 42, baseHour: 850,  flat: 800,  badge: 'VIP' },
+  { id: 'autobus',   name: 'Autobús Turismo', cap: 45, basePerKm: 58, baseHour: 1200, flat: 1100, badge: null }
+];
+
+// Rutas predefinidas por modalidad
+const ROUTES = {
+  metro: [
+    { id: 'm1', from: 'Saltillo Centro',     to: 'Aeropuerto Plan de Guadalupe', km: 25,  time: 30,  tolls: 0 },
+    { id: 'm2', from: 'Saltillo Centro',     to: 'Ramos Arizpe (Parques Ind.)',  km: 18,  time: 25,  tolls: 0 },
+    { id: 'm3', from: 'Saltillo Centro',     to: 'Arteaga (Pueblo Mágico)',      km: 22,  time: 35,  tolls: 0 },
+    { id: 'm4', from: 'Saltillo Centro',     to: 'Derramadero',                  km: 28,  time: 40,  tolls: 0 },
+    { id: 'm5', from: 'Aeropuerto Saltillo', to: 'Ramos Arizpe',                 km: 12,  time: 18,  tolls: 0 },
+    { id: 'm6', from: 'Saltillo Norte',      to: 'Saltillo Sur',                 km: 15,  time: 25,  tolls: 0 }
+  ],
+  estatal: [
+    { id: 'e1', from: 'Saltillo', to: 'Monclova',         km: 195, time: 150, tolls: 180 },
+    { id: 'e2', from: 'Saltillo', to: 'Torreón',          km: 280, time: 210, tolls: 320 },
+    { id: 'e3', from: 'Saltillo', to: 'Parras',           km: 160, time: 130, tolls: 120 },
+    { id: 'e4', from: 'Saltillo', to: 'Piedras Negras',   km: 415, time: 290, tolls: 450 },
+    { id: 'e5', from: 'Saltillo', to: 'Cuatro Ciénegas',  km: 295, time: 220, tolls: 250 },
+    { id: 'e6', from: 'Saltillo', to: 'Acuña',            km: 440, time: 310, tolls: 480 }
+  ],
+  foraneo: [
+    { id: 'f1', from: 'Saltillo', to: 'Aeropuerto de Monterrey (MTY)', km: 105, time: 75,  tolls: 220 },
+    { id: 'f2', from: 'Saltillo', to: 'Monterrey Centro',              km: 90,  time: 70,  tolls: 180 },
+    { id: 'f3', from: 'Saltillo', to: 'Ciudad de México (CDMX)',       km: 855, time: 600, tolls: 1450 },
+    { id: 'f4', from: 'Saltillo', to: 'Aeropuerto CDMX (AICM)',        km: 880, time: 620, tolls: 1480 },
+    { id: 'f5', from: 'Saltillo', to: 'San Luis Potosí',               km: 510, time: 380, tolls: 780 },
+    { id: 'f6', from: 'Saltillo', to: 'Querétaro',                     km: 660, time: 460, tolls: 1100 },
+    { id: 'f7', from: 'Saltillo', to: 'Guadalajara',                   km: 880, time: 620, tolls: 1380 },
+    { id: 'f8', from: 'Saltillo', to: 'Nuevo Laredo',                  km: 320, time: 230, tolls: 420 }
+  ]
+};
+
+const MODALITY_NAMES = {
+  metro: 'Área metropolitana',
+  estatal: 'Dentro del estado',
+  foraneo: 'Fuera del estado'
+};
+
+// ============ INIT ============
+document.addEventListener('DOMContentLoaded', () => {
+  // Set min date to today
+  const today = new Date();
+  const tomorrow = new Date(today);
+  tomorrow.setDate(today.getDate() + 1);
+  document.getElementById('trip-date').min = today.toISOString().split('T')[0];
+  document.getElementById('trip-date').value = tomorrow.toISOString().split('T')[0];
+  STATE.date = tomorrow.toISOString().split('T')[0];
+
+  populateRoutes();
+  renderVehicles();
+  renderMap();
+  bindEvents();
+  updateSummary();
+});
+
+// ============ EVENTS ============
+function bindEvents() {
+  // Modality tabs
+  document.querySelectorAll('#modality-tabs .modality-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('#modality-tabs .modality-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      STATE.modality = tab.dataset.modality;
+      STATE.selectedRoute = null;
+      populateRoutes();
+      renderMap();
+      updateSummary();
+    });
+  });
+
+  // Route select
+  document.getElementById('route-select').addEventListener('change', (e) => {
+    const routeId = e.target.value;
+    if (routeId) {
+      STATE.selectedRoute = ROUTES[STATE.modality].find(r => r.id === routeId);
+      renderMap();
+      updateSummary();
+    }
+  });
+
+  // Custom route
+  ['custom-origin', 'custom-dest', 'custom-km'].forEach(id => {
+    document.getElementById(id).addEventListener('input', () => {
+      STATE.customRoute.origin = document.getElementById('custom-origin').value;
+      STATE.customRoute.dest = document.getElementById('custom-dest').value;
+      STATE.customRoute.km = parseInt(document.getElementById('custom-km').value) || 0;
+      renderMap();
+      updateSummary();
+    });
+  });
+
+  // Roundtrip toggle
+  document.querySelectorAll('[data-roundtrip]').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      document.querySelectorAll('[data-roundtrip]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      STATE.roundtrip = btn.dataset.roundtrip === 'true';
+      updateSummary();
+    });
+  });
+
+  // Date / time
+  document.getElementById('trip-date').addEventListener('change', (e) => {
+    STATE.date = e.target.value;
+    updateSummary();
+  });
+  document.getElementById('trip-time').addEventListener('change', (e) => {
+    STATE.time = e.target.value;
+    updateSummary();
+  });
+
+  // Extras toggles
+  document.querySelectorAll('.extra-toggle').forEach(toggle => {
+    toggle.addEventListener('click', () => {
+      const key = toggle.dataset.extra;
+      STATE.extras[key] = !STATE.extras[key];
+      toggle.classList.toggle('active');
+      renderExtraDetails();
+      updateSummary();
+    });
+  });
+
+  // Lead inputs
+  ['lead-name', 'lead-phone', 'lead-email'].forEach(id => {
+    document.getElementById(id).addEventListener('input', () => {
+      STATE.lead.name = document.getElementById('lead-name').value;
+      STATE.lead.phone = document.getElementById('lead-phone').value;
+      STATE.lead.email = document.getElementById('lead-email').value;
+    });
+  });
+  document.getElementById('lead-type').addEventListener('change', (e) => {
+    STATE.lead.type = e.target.value;
+  });
+}
+
+// ============ ROUTES ============
+function switchRouteMode(mode) {
+  STATE.routeMode = mode;
+  document.querySelectorAll('.route-mode-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.mode === mode);
+  });
+  document.getElementById('route-preset').classList.toggle('hidden', mode !== 'preset');
+  document.getElementById('route-custom').classList.toggle('hidden', mode !== 'custom');
+  STATE.selectedRoute = null;
+  renderMap();
+  updateSummary();
+}
+
+function populateRoutes() {
+  const select = document.getElementById('route-select');
+  select.innerHTML = '<option value="">— Elige una ruta —</option>';
+  ROUTES[STATE.modality].forEach(r => {
+    const opt = document.createElement('option');
+    opt.value = r.id;
+    opt.textContent = `${r.from} → ${r.to} (${r.km} km)`;
+    select.appendChild(opt);
+  });
+}
+
+function getCurrentRoute() {
+  if (STATE.routeMode === 'preset') return STATE.selectedRoute;
+  if (STATE.customRoute.km > 0) {
+    return {
+      from: STATE.customRoute.origin || 'Origen',
+      to: STATE.customRoute.dest || 'Destino',
+      km: STATE.customRoute.km,
+      time: Math.round(STATE.customRoute.km * 0.75), // ~80km/h promedio
+      tolls: 0
+    };
+  }
+  return null;
+}
+
+// ============ MAP RENDER ============
+function renderMap() {
+  const route = getCurrentRoute();
+  const svg = document.getElementById('route-map');
+
+  if (!route) {
+    svg.innerHTML = `
+      <text x="300" y="80" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="13" font-family="Inter">
+        Selecciona una ruta para visualizarla
+      </text>
+    `;
+    document.getElementById('map-km').textContent = '— km';
+    document.getElementById('map-time').textContent = '—';
+    document.getElementById('map-tolls').textContent = '—';
+    return;
+  }
+
+  // Route visualization SVG
+  const fromX = 60, toX = 540;
+  const midY = 80;
+  const arc = `M ${fromX} ${midY} Q 300 ${midY - 40} ${toX} ${midY}`;
+
+  svg.innerHTML = `
+    <defs>
+      <linearGradient id="routeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#2F80ED" />
+        <stop offset="100%" stop-color="#DCEBFF" />
+      </linearGradient>
+      <filter id="glow">
+        <feGaussianBlur stdDeviation="3" result="coloredBlur"/>
+        <feMerge>
+          <feMergeNode in="coloredBlur"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+    </defs>
+
+    <!-- Route line -->
+    <path d="${arc}" stroke="url(#routeGrad)" stroke-width="3" fill="none"
+          stroke-dasharray="6 4" filter="url(#glow)">
+      <animate attributeName="stroke-dashoffset" from="0" to="-20" dur="1.5s" repeatCount="indefinite"/>
+    </path>
+
+    <!-- Origin marker -->
+    <circle cx="${fromX}" cy="${midY}" r="12" fill="#2F80ED" filter="url(#glow)"/>
+    <circle cx="${fromX}" cy="${midY}" r="6" fill="white"/>
+    <text x="${fromX}" y="${midY + 32}" text-anchor="middle" fill="white" font-size="11" font-weight="600" font-family="Inter">
+      ${truncate(route.from, 20)}
+    </text>
+
+    <!-- Destination marker -->
+    <circle cx="${toX}" cy="${midY}" r="12" fill="#10B981" filter="url(#glow)"/>
+    <text x="${toX}" y="${midY + 4}" text-anchor="middle" fill="white" font-size="14" font-weight="700">📍</text>
+    <text x="${toX}" y="${midY + 32}" text-anchor="middle" fill="white" font-size="11" font-weight="600" font-family="Inter">
+      ${truncate(route.to, 20)}
+    </text>
+
+    <!-- Distance label center -->
+    <rect x="240" y="20" width="120" height="22" rx="11" fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.3)"/>
+    <text x="300" y="35" text-anchor="middle" fill="white" font-size="11" font-weight="700" font-family="Inter">
+      ${route.km} km · ${formatTime(route.time)}
+    </text>
+  `;
+
+  document.getElementById('map-km').textContent = `${route.km} km`;
+  document.getElementById('map-time').textContent = formatTime(route.time);
+  document.getElementById('map-tolls').textContent = route.tolls > 0 ? `$${route.tolls}` : 'Sin casetas';
+}
+
+function truncate(str, n) {
+  return str.length > n ? str.slice(0, n - 1) + '…' : str;
+}
+function formatTime(min) {
+  if (min < 60) return `${min} min`;
+  const h = Math.floor(min / 60);
+  const m = min % 60;
+  return m > 0 ? `${h}h ${m}m` : `${h}h`;
+}
+
+// ============ VEHICLES ============
+function renderVehicles() {
+  const grid = document.getElementById('vehicle-grid');
+  grid.innerHTML = '';
+  VEHICLES.forEach(v => {
+    const disabled = v.cap < STATE.pax;
+    const card = document.createElement('div');
+    card.className = `vehicle-card ${STATE.vehicle === v.id ? 'active' : ''} ${disabled ? 'disabled' : ''}`;
+    card.dataset.vehicle = v.id;
+    card.innerHTML = `
+      ${v.badge ? `<div class="vehicle-badge">${v.badge}</div>` : ''}
+      ${vehicleSVG(v.id)}
+      <div class="vehicle-name">${v.name}</div>
+      <div class="vehicle-cap">Hasta ${v.cap} pax</div>
+    `;
+    if (!disabled) {
+      card.addEventListener('click', () => {
+        STATE.vehicle = v.id;
+        renderVehicles();
+        updateSummary();
+      });
+    }
+    grid.appendChild(card);
+  });
+}
+
+function vehicleSVG(id) {
+  const color = '#0B1F3A';
+  const accent = '#2F80ED';
+  const glass = '#DCEBFF';
+  const svgs = {
+    sedan: `<svg class="vehicle-icon" viewBox="0 0 80 40" xmlns="http://www.w3.org/2000/svg">
+      <path d="M5 28 L12 18 L28 14 L52 14 L65 18 L75 28 L75 32 L5 32 Z" fill="${color}"/>
+      <path d="M16 18 L28 17 L40 17 L40 22 L16 22 Z" fill="${glass}"/>
+      <path d="M42 17 L52 17 L60 19 L42 22 Z" fill="${glass}"/>
+      <circle cx="20" cy="32" r="5" fill="#1a1a1a"/><circle cx="20" cy="32" r="2" fill="${accent}"/>
+      <circle cx="60" cy="32" r="5" fill="#1a1a1a"/><circle cx="60" cy="32" r="2" fill="${accent}"/>
+    </svg>`,
+    suv: `<svg class="vehicle-icon" viewBox="0 0 80 40" xmlns="http://www.w3.org/2000/svg">
+      <path d="M6 30 L10 16 L24 12 L56 12 L70 16 L74 30 L74 33 L6 33 Z" fill="${color}"/>
+      <path d="M14 16 L26 15 L38 15 L38 22 L14 22 Z" fill="${glass}"/>
+      <path d="M40 15 L52 15 L62 17 L40 22 Z" fill="${glass}"/>
+      <circle cx="20" cy="33" r="5.5" fill="#1a1a1a"/><circle cx="20" cy="33" r="2.5" fill="${accent}"/>
+      <circle cx="60" cy="33" r="5.5" fill="#1a1a1a"/><circle cx="60" cy="33" r="2.5" fill="${accent}"/>
+    </svg>`,
+    van: `<svg class="vehicle-icon" viewBox="0 0 80 40" xmlns="http://www.w3.org/2000/svg">
+      <path d="M5 30 L8 12 L65 12 L72 18 L75 30 L75 33 L5 33 Z" fill="${color}"/>
+      <path d="M11 15 L22 14 L22 22 L11 22 Z" fill="${glass}"/>
+      <path d="M25 14 L36 14 L36 22 L25 22 Z" fill="${glass}"/>
+      <path d="M39 14 L50 14 L50 22 L39 22 Z" fill="${glass}"/>
+      <path d="M53 14 L62 14 L66 18 L53 22 Z" fill="${glass}"/>
+      <circle cx="18" cy="33" r="5" fill="#1a1a1a"/><circle cx="18" cy="33" r="2" fill="${accent}"/>
+      <circle cx="60" cy="33" r="5" fill="#1a1a1a"/><circle cx="60" cy="33" r="2" fill="${accent}"/>
+    </svg>`,
+    sprinter: `<svg class="vehicle-icon" viewBox="0 0 80 40" xmlns="http://www.w3.org/2000/svg">
+      <path d="M3 30 L5 8 L66 8 L74 14 L77 30 L77 33 L3 33 Z" fill="${color}"/>
+      <path d="M9 12 L20 11 L20 20 L9 20 Z" fill="${glass}"/>
+      <path d="M23 11 L34 11 L34 20 L23 20 Z" fill="${glass}"/>
+      <path d="M37 11 L48 11 L48 20 L37 20 Z" fill="${glass}"/>
+      <path d="M51 11 L62 11 L62 20 L51 20 Z" fill="${glass}"/>
+      <path d="M65 11 L72 14 L67 20 L65 20 Z" fill="${glass}"/>
+      <rect x="58" y="25" width="6" height="2" fill="#F59E0B"/>
+      <circle cx="16" cy="33" r="5" fill="#1a1a1a"/><circle cx="16" cy="33" r="2" fill="${accent}"/>
+      <circle cx="62" cy="33" r="5" fill="#1a1a1a"/><circle cx="62" cy="33" r="2" fill="${accent}"/>
+    </svg>`,
+    autobus: `<svg class="vehicle-icon" viewBox="0 0 80 40" xmlns="http://www.w3.org/2000/svg">
+      <path d="M2 30 L2 8 L78 8 L78 30 L78 33 L2 33 Z" fill="${color}"/>
+      <path d="M6 11 L18 11 L18 18 L6 18 Z" fill="${glass}"/>
+      <path d="M21 11 L33 11 L33 18 L21 18 Z" fill="${glass}"/>
+      <path d="M36 11 L48 11 L48 18 L36 18 Z" fill="${glass}"/>
+      <path d="M51 11 L63 11 L63 18 L51 18 Z" fill="${glass}"/>
+      <path d="M66 11 L74 11 L74 18 L66 18 Z" fill="${glass}"/>
+      <rect x="6" y="22" width="68" height="3" fill="${accent}" opacity="0.5"/>
+      <circle cx="16" cy="33" r="5" fill="#1a1a1a"/><circle cx="16" cy="33" r="2" fill="${accent}"/>
+      <circle cx="64" cy="33" r="5" fill="#1a1a1a"/><circle cx="64" cy="33" r="2" fill="${accent}"/>
+    </svg>`
+  };
+  return svgs[id] || '';
+}
+
+function changePax(delta) {
+  STATE.pax = Math.max(1, Math.min(45, STATE.pax + delta));
+  document.getElementById('pax').value = STATE.pax;
+  // Auto-deselect vehicle si ya no cabe
+  const v = VEHICLES.find(v => v.id === STATE.vehicle);
+  if (v && v.cap < STATE.pax) STATE.vehicle = null;
+  renderVehicles();
+  updateSummary();
+}
+
+// ============ EXTRAS DETAIL ============
+function renderExtraDetails() {
+  const container = document.getElementById('extras-detail');
+  let html = '';
+
+  if (STATE.extras.stops) {
+    html += `
+      <div class="form-group" style="margin-top: 12px;">
+        <label class="form-label">¿Cuántas paradas intermedias?</label>
+        <div class="num-input">
+          <button class="num-btn" onclick="changeStops(-1)">−</button>
+          <input type="number" class="num-value" id="stops-count" value="${STATE.stopsCount}" readonly>
+          <button class="num-btn" onclick="changeStops(1)">+</button>
+        </div>
+      </div>
+    `;
+  }
+  if (STATE.extras.wait) {
+    html += `
+      <div class="form-group" style="margin-top: 12px;">
+        <label class="form-label">Horas adicionales de espera (después de los 30 min gratis)</label>
+        <div class="num-input">
+          <button class="num-btn" onclick="changeWait(-1)">−</button>
+          <input type="number" class="num-value" id="wait-hours" value="${STATE.waitHours}" readonly>
+          <button class="num-btn" onclick="changeWait(1)">+</button>
+        </div>
+      </div>
+    `;
+  }
+  container.innerHTML = html;
+}
+
+function changeStops(delta) {
+  STATE.stopsCount = Math.max(1, Math.min(10, STATE.stopsCount + delta));
+  document.getElementById('stops-count').value = STATE.stopsCount;
+  updateSummary();
+}
+function changeWait(delta) {
+  STATE.waitHours = Math.max(1, Math.min(12, STATE.waitHours + delta));
+  document.getElementById('wait-hours').value = STATE.waitHours;
+  updateSummary();
+}
+
+// ============ PRICING ENGINE ============
+function calculatePrice() {
+  const route = getCurrentRoute();
+  const vehicle = VEHICLES.find(v => v.id === STATE.vehicle);
+  if (!route || !vehicle) return null;
+
+  const breakdown = [];
+
+  // 1. Base price by modality
+  let base = 0;
+  let baseLabel = '';
+  if (STATE.modality === 'metro') {
+    base = vehicle.flat;
+    baseLabel = `Tarifa fija ${MODALITY_NAMES.metro}`;
+    // En metro si supera ciertos km, se cobran adicionales
+    if (route.km > 30) {
+      const extraKm = route.km - 30;
+      const extraCost = extraKm * vehicle.basePerKm;
+      base += extraCost;
+      baseLabel += ` (${route.km} km)`;
+    }
+  } else if (STATE.modality === 'estatal') {
+    base = route.km * vehicle.basePerKm;
+    baseLabel = `${route.km} km × $${vehicle.basePerKm}/km (${vehicle.name})`;
+  } else { // foraneo
+    // Estimado de días: si tiempo > 6h se considera 1 día completo + per diem
+    const hours = route.time / 60;
+    const days = Math.max(1, Math.ceil(hours / 8));
+    base = route.km * vehicle.basePerKm;
+    if (days > 1) {
+      base += (days - 1) * vehicle.baseHour * 4; // per diem foráneo
+    }
+    baseLabel = `${route.km} km × $${vehicle.basePerKm}/km`;
+  }
+
+  breakdown.push({ label: baseLabel, value: base, type: 'base' });
+
+  // 2. Tarifa mínima
+  const tarifaMinima = vehicle.flat * 0.8;
+  if (base < tarifaMinima) {
+    const diff = tarifaMinima - base;
+    breakdown.push({ label: 'Ajuste tarifa mínima', value: diff, type: 'surcharge' });
+    base = tarifaMinima;
+  }
+
+  let subtotal = base;
+
+  // 3. Casetas (incluidas, no se suman pero se mencionan)
+  // (route.tolls está incluido en base ya)
+
+  // 4. Round trip
+  if (STATE.roundtrip) {
+    const rtCharge = subtotal * 0.85; // 85% del precio adicional (descuento del 15% en regreso)
+    breakdown.push({ label: 'Viaje de regreso (descuento 15%)', value: rtCharge, type: 'add' });
+    subtotal += rtCharge;
+  }
+
+  // 5. Recargos por horario
+  const hour = parseInt(STATE.time.split(':')[0]);
+  if (hour >= 22 || hour < 6) {
+    const surcharge = subtotal * 0.15;
+    breakdown.push({ label: 'Recargo nocturno (22:00 - 06:00) +15%', value: surcharge, type: 'surcharge' });
+    subtotal += surcharge;
+  }
+
+  // 6. Recargos por fin de semana
+  if (STATE.date) {
+    const day = new Date(STATE.date + 'T12:00:00').getDay();
+    if (day === 0 || day === 6) {
+      const surcharge = subtotal * 0.10;
+      breakdown.push({ label: 'Recargo fin de semana +10%', value: surcharge, type: 'surcharge' });
+      subtotal += surcharge;
+    }
+  }
+
+  // 7. Temporada alta
+  if (STATE.extras.hightemp) {
+    const surcharge = subtotal * 0.20;
+    breakdown.push({ label: 'Temporada alta +20%', value: surcharge, type: 'surcharge' });
+    subtotal += surcharge;
+  }
+
+  // 8. Equipaje extra
+  if (STATE.extras.luggage) {
+    const lug = STATE.pax * 80;
+    breakdown.push({ label: `Equipaje extra (${STATE.pax} pax × $80)`, value: lug, type: 'add' });
+    subtotal += lug;
+  }
+
+  // 9. Paradas intermedias
+  if (STATE.extras.stops) {
+    const stopCharge = STATE.stopsCount * 200;
+    breakdown.push({ label: `${STATE.stopsCount} parada${STATE.stopsCount > 1 ? 's' : ''} intermedia${STATE.stopsCount > 1 ? 's' : ''} × $200`, value: stopCharge, type: 'add' });
+    subtotal += stopCharge;
+  }
+
+  // 10. Tiempo de espera
+  if (STATE.extras.wait) {
+    const waitCharge = STATE.waitHours * 250;
+    breakdown.push({ label: `Espera ${STATE.waitHours} h × $250 (30 min gratis incluidos)`, value: waitCharge, type: 'add' });
+    subtotal += waitCharge;
+  }
+
+  // Round
+  const total = Math.round(subtotal / 10) * 10; // múltiplos de 10
+  return { breakdown, subtotal, total, route, vehicle };
+}
+
+// ============ SUMMARY UPDATE ============
+function updateSummary() {
+  const route = getCurrentRoute();
+  const vehicle = VEHICLES.find(v => v.id === STATE.vehicle);
+
+  document.getElementById('sum-modality').textContent = MODALITY_NAMES[STATE.modality];
+  document.getElementById('sum-route').textContent = route ? `${truncate(route.from, 12)} → ${truncate(route.to, 12)}` : '—';
+  document.getElementById('sum-distance').textContent = route ? `${route.km} km${STATE.roundtrip ? ' (redondo)' : ''}` : '—';
+  document.getElementById('sum-vehicle').textContent = vehicle ? vehicle.name : '—';
+
+  const calc = calculatePrice();
+  if (calc) {
+    document.getElementById('summary-empty').classList.add('hidden');
+    document.getElementById('summary-total').classList.remove('hidden');
+    document.getElementById('summary-amount').textContent = calc.total.toLocaleString('es-MX');
+
+    // Breakdown
+    const breakdownEl = document.getElementById('summary-breakdown');
+    document.getElementById('summary-breakdown-section').classList.remove('hidden');
+    breakdownEl.innerHTML = calc.breakdown.map(b => `
+      <div class="summary-row ${b.type === 'surcharge' ? 'surcharge' : ''} ${b.type === 'discount' ? 'discount' : ''}">
+        <span class="summary-row-label">${b.label}</span>
+        <span class="summary-row-value">$${Math.round(b.value).toLocaleString('es-MX')}</span>
+      </div>
+    `).join('');
+  } else {
+    document.getElementById('summary-empty').classList.remove('hidden');
+    document.getElementById('summary-total').classList.add('hidden');
+    document.getElementById('summary-breakdown-section').classList.add('hidden');
+  }
+}
+
+// ============ STEP NAVIGATION ============
+function nextStep(current) {
+  // Validations per step
+  if (current === 1) {
+    let ok = true;
+    const name = document.getElementById('lead-name').value.trim();
+    const phone = document.getElementById('lead-phone').value.trim();
+    if (!name) { document.getElementById('err-name').classList.add('show'); document.getElementById('lead-name').classList.add('error'); ok = false; }
+    else { document.getElementById('err-name').classList.remove('show'); document.getElementById('lead-name').classList.remove('error'); }
+    if (phone.length < 10) { document.getElementById('err-phone').classList.add('show'); document.getElementById('lead-phone').classList.add('error'); ok = false; }
+    else { document.getElementById('err-phone').classList.remove('show'); document.getElementById('lead-phone').classList.remove('error'); }
+    if (!ok) return;
+  }
+  if (current === 2) {
+    const route = getCurrentRoute();
+    if (!route || !route.km) {
+      alert('Por favor selecciona o ingresa una ruta válida.');
+      return;
+    }
+  }
+  if (current === 3) {
+    if (!STATE.vehicle) {
+      alert('Por favor selecciona un vehículo.');
+      return;
+    }
+    renderFinalQuote();
+  }
+
+  goToStep(current + 1);
+}
+
+function prevStep(current) {
+  goToStep(current - 1);
+}
+
+function goToStep(step) {
+  STATE.step = step;
+  // Hide all
+  for (let i = 1; i <= 4; i++) {
+    document.getElementById(`step-${i}`).classList.add('hidden');
+  }
+  document.getElementById(`step-${step}`).classList.remove('hidden');
+  document.getElementById(`step-${step}`).classList.add('fade-in');
+
+  // Update stepper
+  document.querySelectorAll('#stepper .step').forEach(s => {
+    const n = parseInt(s.dataset.step);
+    s.classList.remove('active', 'completed');
+    if (n < step) s.classList.add('completed');
+    else if (n === step) s.classList.add('active');
+  });
+
+  // Scroll
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ============ FINAL QUOTE ============
+function renderFinalQuote() {
+  const calc = calculatePrice();
+  if (!calc) return;
+  const container = document.getElementById('final-quote-content');
+
+  const hour = parseInt(STATE.time.split(':')[0]);
+  const dayName = STATE.date ? new Date(STATE.date + 'T12:00:00').toLocaleDateString('es-MX', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) : '—';
+
+  container.innerHTML = `
+    <div style="background: linear-gradient(135deg, var(--navy) 0%, #1a3a6b 100%); color: white; padding: 24px; border-radius: 12px; margin-bottom: 20px;">
+      <div style="font-size: 12px; color: var(--soft-blue); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 6px;">Total de tu cotización</div>
+      <div style="font-size: 42px; font-weight: 800; letter-spacing: -1px;">
+        $${calc.total.toLocaleString('es-MX')} <span style="font-size: 18px; opacity: 0.7;">MXN</span>
+      </div>
+      <div style="font-size: 12px; opacity: 0.7; margin-top: 4px;">Cotización válida 7 días · Casetas y combustible incluidos</div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px;">
+      <div style="background: var(--bg-light); padding: 14px; border-radius: 10px;">
+        <div style="font-size: 10px; color: var(--text-gray); text-transform: uppercase; font-weight: 600; margin-bottom: 4px;">Modalidad</div>
+        <div style="font-size: 14px; font-weight: 700; color: var(--navy);">${MODALITY_NAMES[STATE.modality]}</div>
+      </div>
+      <div style="background: var(--bg-light); padding: 14px; border-radius: 10px;">
+        <div style="font-size: 10px; color: var(--text-gray); text-transform: uppercase; font-weight: 600; margin-bottom: 4px;">Vehículo</div>
+        <div style="font-size: 14px; font-weight: 700; color: var(--navy);">${calc.vehicle.name}</div>
+      </div>
+      <div style="background: var(--bg-light); padding: 14px; border-radius: 10px;">
+        <div style="font-size: 10px; color: var(--text-gray); text-transform: uppercase; font-weight: 600; margin-bottom: 4px;">Ruta</div>
+        <div style="font-size: 14px; font-weight: 700; color: var(--navy);">${calc.route.from} → ${calc.route.to}</div>
+        <div style="font-size: 11px; color: var(--text-gray); margin-top: 2px;">${calc.route.km} km · ${formatTime(calc.route.time)}</div>
+      </div>
+      <div style="background: var(--bg-light); padding: 14px; border-radius: 10px;">
+        <div style="font-size: 10px; color: var(--text-gray); text-transform: uppercase; font-weight: 600; margin-bottom: 4px;">Fecha y hora</div>
+        <div style="font-size: 14px; font-weight: 700; color: var(--navy);">${STATE.time} hrs</div>
+        <div style="font-size: 11px; color: var(--text-gray); margin-top: 2px; text-transform: capitalize;">${dayName}</div>
+      </div>
+    </div>
+
+    <div style="border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-bottom: 16px;">
+      <div style="background: var(--navy); color: white; padding: 12px 16px; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">
+        Desglose de la cotización
+      </div>
+      <div style="padding: 4px 16px;">
+        ${calc.breakdown.map(b => `
+          <div style="display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 13px;">
+            <span style="color: var(--text-gray);">${b.label}</span>
+            <span style="font-weight: 600; color: ${b.type === 'surcharge' ? 'var(--amber)' : 'var(--text-dark)'};">$${Math.round(b.value).toLocaleString('es-MX')}</span>
+          </div>
+        `).join('')}
+        <div style="display: flex; justify-content: space-between; padding: 12px 0; font-size: 15px;">
+          <span style="font-weight: 700; color: var(--navy);">TOTAL</span>
+          <span style="font-weight: 800; color: var(--navy); font-size: 18px;">$${calc.total.toLocaleString('es-MX')}</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="background: #ecfdf5; border-left: 3px solid var(--green); padding: 14px 16px; border-radius: 8px; font-size: 13px; color: #065f46;">
+      <strong>📧 Enviado a tu correo:</strong> Una copia de esta cotización ha sido enviada a ${STATE.lead.email || 'tu equipo de ventas'}.
+    </div>
+  `;
+}
+
+// ============ RESERVATION ============
+function reservar() {
+  document.getElementById('modal-name').textContent = STATE.lead.name;
+  document.getElementById('modal-phone').textContent = STATE.lead.phone;
+  document.getElementById('modal-email').textContent = STATE.lead.email || 'el equipo de ventas';
+  document.getElementById('modal-reserva').classList.add('show');
+}
+function closeModal() {
+  document.getElementById('modal-reserva').classList.remove('show');
+}
+</script>
+</body>
+</html>

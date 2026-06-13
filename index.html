@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0B1F3A">
+<title>HubSincro · Demos TUCSA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0B1F3A;
+  --blue: #2F80ED;
+  --soft-blue: #DCEBFF;
+  --text-dark: #111827;
+  --text-gray: #4B5563;
+  --border: #E5E7EB;
+  --bg-light: #F8FAFC;
+  --white: #FFFFFF;
+  --green: #10B981;
+  --shadow-sm: 0 1px 3px rgba(11,31,58,0.08);
+  --shadow-md: 0 4px 12px rgba(11,31,58,0.10);
+  --shadow-lg: 0 12px 32px rgba(11,31,58,0.14);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg-light);
+  color: var(--text-dark);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+.header {
+  background: var(--navy);
+  color: white;
+  padding: 18px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: var(--shadow-md);
+}
+.header img { height: 32px; display: block; }
+.header-tag {
+  font-size: 11px;
+  color: var(--soft-blue);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.container {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 56px 24px 80px;
+  flex: 1;
+  width: 100%;
+}
+.hero { text-align: center; margin-bottom: 44px; }
+.hero-badge {
+  display: inline-block;
+  background: var(--soft-blue);
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 5px 14px;
+  border-radius: 20px;
+  margin-bottom: 14px;
+}
+.hero h1 {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--navy);
+  letter-spacing: -0.5px;
+  margin-bottom: 10px;
+}
+.hero p {
+  font-size: 15px;
+  color: var(--text-gray);
+  max-width: 540px;
+  margin: 0 auto;
+}
+.demo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+@media (max-width: 680px) {
+  .demo-grid { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 24px; }
+}
+.demo-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.2s;
+}
+.demo-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--blue);
+}
+.demo-card-top {
+  background: linear-gradient(135deg, var(--navy) 0%, #1a3a6b 100%);
+  padding: 28px 24px;
+  color: white;
+}
+.demo-card-icon { font-size: 34px; margin-bottom: 10px; }
+.demo-card-title { font-size: 19px; font-weight: 700; }
+.demo-card-sub { font-size: 12px; color: var(--soft-blue); margin-top: 3px; }
+.demo-card-body { padding: 20px 24px 24px; flex: 1; display: flex; flex-direction: column; }
+.demo-card-desc { font-size: 13.5px; color: var(--text-gray); margin-bottom: 16px; flex: 1; }
+.demo-card-feats { list-style: none; margin-bottom: 20px; }
+.demo-card-feats li {
+  font-size: 12.5px;
+  color: var(--text-dark);
+  padding: 3px 0;
+}
+.demo-card-feats li::before { content: '✓ '; color: var(--green); font-weight: 700; }
+.demo-card-cta {
+  background: var(--blue);
+  color: white;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 12px;
+  border-radius: 10px;
+}
+.demo-card:hover .demo-card-cta { background: #1a6cd6; }
+.footer {
+  text-align: center;
+  padding: 28px 24px;
+  font-size: 11px;
+  color: var(--text-gray);
+  border-top: 1px solid var(--border);
+  background: white;
+}
+.footer img { height: 20px; display: block; margin: 0 auto 8px; opacity: 0.85; }
+.footer strong { color: var(--navy); }
+</style>
+</head>
+<body>
+
+<header class="header">
+  <img src="assets/logo_dark.png" alt="HubSincro">
+  <div class="header-tag">Demos · TUCSA</div>
+</header>
+
+<div class="container">
+  <div class="hero">
+    <div class="hero-badge">Demos interactivos</div>
+    <h1>Soluciones digitales para TUCSA</h1>
+    <p>Dos herramientas listas para probar: un cotizador de viajes en línea y una app de seguimiento de clientes. Desarrolladas por HubSincro.</p>
+  </div>
+
+  <div class="demo-grid">
+    <a class="demo-card" href="cotizador.html">
+      <div class="demo-card-top">
+        <div class="demo-card-icon">🚐</div>
+        <div class="demo-card-title">Cotizador de Viajes</div>
+        <div class="demo-card-sub">Cotización en línea en menos de 1 minuto</div>
+      </div>
+      <div class="demo-card-body">
+        <div class="demo-card-desc">Los clientes de TUCSA cotizan su traslado paso a paso: ruta, vehículo, extras y precio final con desglose.</div>
+        <ul class="demo-card-feats">
+          <li>Captura de leads con nombre y WhatsApp</li>
+          <li>Rutas frecuentes y rutas personalizadas</li>
+          <li>5 tipos de vehículo según pasajeros</li>
+          <li>Precio en vivo con descuentos y extras</li>
+        </ul>
+        <div class="demo-card-cta">Abrir demo →</div>
+      </div>
+    </a>
+
+    <a class="demo-card" href="seguimiento.html">
+      <div class="demo-card-top">
+        <div class="demo-card-icon">📋</div>
+        <div class="demo-card-title">Seguimiento de Clientes</div>
+        <div class="demo-card-sub">CRM móvil · Saltillo–Ramos Arizpe</div>
+      </div>
+      <div class="demo-card-body">
+        <div class="demo-card-desc">App móvil para que el equipo comercial de TUCSA administre prospectos, pipeline y agenda de seguimiento.</div>
+        <ul class="demo-card-feats">
+          <li>Embudo de ventas con 135 prospectos</li>
+          <li>Agenda de próximas acciones</li>
+          <li>Registro de actividad por cliente</li>
+          <li>Sincronización con Google Sheets</li>
+        </ul>
+        <div class="demo-card-cta">Abrir demo →</div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<footer class="footer">
+  <img src="assets/logo_light.png" alt="HubSincro">
+  <div>Desarrollado por <strong>HubSincro</strong> · ricardo@aoudadai.com</div>
+</footer>
+
+</body>
+</html>
