@@ -1,6 +1,6 @@
-# Demos TUCSA · HubSincro
+# Demos HubSincro
 
-Dos demos interactivos desarrollados por **HubSincro** para TUCSA (transporte ejecutivo y turístico, Saltillo, Coahuila), con la identidad visual de HubSincro.
+Dos demos interactivos desarrollados por **HubSincro** con su identidad visual. Todos los datos (empresas, contactos, prospectos, teléfonos, correos) son **ficticios**, creados con fines demostrativos. La empresa "TransNorte" que aparece en los demos es inventada.
 
 ## Contenido
 
@@ -19,11 +19,11 @@ Son **archivos estáticos puros** — HTML, CSS y JavaScript en un solo archivo 
 - Funciona en GitHub Pages, Netlify, Vercel, o copiando la carpeta a cualquier hosting/subdirectorio de un sitio existente.
 - Única dependencia externa: Google Fonts (Inter), cargada por CDN.
 
-Ejemplo: si se copia a `/demos/tucsa/` del sitio, las URLs quedan:
+Ejemplo: si se copia a `/demos/` del sitio, las URLs quedan:
 
-- `/demos/tucsa/` → índice
-- `/demos/tucsa/cotizador.html`
-- `/demos/tucsa/seguimiento.html`
+- `/demos/` → índice
+- `/demos/cotizador.html`
+- `/demos/seguimiento.html`
 
 ## Notas
 
